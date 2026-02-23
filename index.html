@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYBER LSP ⚡ Lightning Network Growth Engine</title>
+  <meta name="description" content="Cyberpunk-themed Lightning Service Provider. Cost-effective node growth, batched channel opens, Fire Star topology, and viral network expansion.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Matrix Rain Background -->
+  <canvas id="matrix-bg"></canvas>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <div class="main-container">
+
+    <!-- ============================================================
+         HEADER
+         ============================================================ -->
+    <header class="site-header">
+      <a href="#" class="logo" onclick="resetWizard()">
+        <span class="logo-icon">💀</span>
+        <span class="logo-text">Cyber LSP</span>
+      </a>
+      <ul class="header-links">
+        <li><a href="#wizard">Jack In</a></li>
+        <li><a href="#network-section">Network</a></li>
+        <li><a href="#leaderboard-section">Leaderboard</a></li>
+        <li><a href="https://lightningnetwork.plus" target="_blank" rel="noopener">LN+</a></li>
+        <li><a href="https://amboss.space" target="_blank" rel="noopener">Amboss</a></li>
+      </ul>
+    </header>
+
+    <!-- ============================================================
+         HERO SECTION
+         ============================================================ -->
+    <section class="hero" id="hero">
+      <div class="hero-badge">
+        <span class="status-dot" style="background:var(--neon-green);box-shadow:0 0 6px var(--neon-green);width:6px;height:6px;border-radius:50%;display:inline-block;"></span>
+        Network Active
+      </div>
+      <h1>
+        <span class="gradient-text neon-flicker">Cyber LSP</span><br>
+        <span style="font-size:0.5em;letter-spacing:6px;color:var(--text-secondary);">Lightning Network Growth Engine</span>
+      </h1>
+      <p class="hero-subtitle">
+        Cost-effective node growth through batched channel opens, Fire Star topology,
+        and viral cyberpunk connections. Self-custody. Zero base fee. Maximum connectivity.
+      </p>
+      <button class="cyber-btn cyber-btn-primary cyber-btn-lg" onclick="scrollToWizard()">
+        ⚡ Jack In
+      </button>
+      <div class="hero-stats mt-xl">
+        <div class="hero-stat">
+          <div class="stat-value" id="stat-nodes">—</div>
+          <div class="stat-label">Cyberpunk Nodes</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-value" id="stat-capacity">—</div>
+          <div class="stat-label">Total Capacity</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-value" id="stat-channels">—</div>
+          <div class="stat-label">Channels Deployed</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-value" id="stat-firestars">—</div>
+          <div class="stat-label">Fire Stars</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         STEP WIZARD
+         ============================================================ -->
+    <section class="wizard-container" id="wizard">
+
+      <!-- Step Indicator -->
+      <div class="step-indicator" id="step-indicator">
+        <div class="step-dot active" data-step="1">
+          <div class="dot">1</div>
+          <span class="step-label">Jack In</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-dot" data-step="2">
+          <div class="dot">2</div>
+          <span class="step-label">Scan</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-dot" data-step="3">
+          <div class="dot">3</div>
+          <span class="step-label">Configure</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-dot" data-step="4">
+          <div class="dot">4</div>
+          <span class="step-label">Deploy</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-dot" data-step="5">
+          <div class="dot">5</div>
+          <span class="step-label">Nexus</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-dot" data-step="6">
+          <div class="dot">6</div>
+          <span class="step-label">Grid</span>
+        </div>
+      </div>
+
+      <!-- ====== STEP 1: JACK IN ====== -->
+      <div class="step-panel active" id="step-1">
+        <div class="cyber-card" style="max-width:700px;margin:0 auto;">
+          <div class="card-title">⚡ Jack Into The Network</div>
+          <p class="mb-lg" style="color:var(--text-secondary);">
+            Enter your Lightning node pubkey or connection address. We'll verify your identity
+            and check your eligibility to join the Cyberpunk network.
+          </p>
+          <div class="cyber-input-group">
+            <label for="node-input">Node Pubkey or Address</label>
+            <input
+              type="text"
+              id="node-input"
+              class="cyber-input"
+              placeholder="02abc123...@host:port or 02abc123..."
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <div class="input-hint" id="node-input-hint">
+              66-character hex pubkey or pubkey@host:port format
+            </div>
+          </div>
+          <div class="text-center">
+            <button class="cyber-btn cyber-btn-primary cyber-btn-lg" id="btn-scan" onclick="startScan()">
+              🔍 Scan Node
+            </button>
+          </div>
+          <div class="mt-lg" style="text-align:center;">
+            <p class="text-muted" style="font-size:0.85rem;">
+              Not eligible? Open a channel with <span class="text-cyan text-mono" style="font-size:0.8rem;">💀ZIPPO-Cyberpunk⚡️</span> to bypass requirements.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== STEP 2: SCAN ====== -->
+      <div class="step-panel" id="step-2">
+        <div class="cyber-card" style="max-width:800px;margin:0 auto;">
+          <div class="card-title">🔍 Node Scan Results</div>
+
+          <!-- Node Info -->
+          <div class="node-info" id="node-info-display">
+            <div class="node-avatar" id="node-avatar">💀</div>
+            <div class="node-details">
+              <div class="node-alias" id="scan-alias">Loading...</div>
+              <div class="node-pubkey" id="scan-pubkey">—</div>
+            </div>
+          </div>
+
+          <div class="node-stats-grid" id="scan-stats">
+            <div class="node-stat">
+              <div class="ns-val" id="scan-channels">—</div>
+              <div class="ns-label">Channels</div>
+            </div>
+            <div class="node-stat">
+              <div class="ns-val" id="scan-capacity">—</div>
+              <div class="ns-label">Capacity (sats)</div>
+            </div>
+            <div class="node-stat">
+              <div class="ns-val" id="scan-rank">—</div>
+              <div class="ns-label">LN+ Rank</div>
+            </div>
+            <div class="node-stat">
+              <div class="ns-val" id="scan-power">—</div>
+              <div class="ns-label">Power Level</div>
+            </div>
+          </div>
+
+          <!-- Power Level Bar -->
+          <div class="power-level">
+            <div class="power-bar-bg">
+              <div class="power-bar-fill" id="power-bar" style="width:0%"></div>
+            </div>
+            <div class="power-label">
+              <span>Power Level</span>
+              <span class="power-val" id="power-val-text">0 / 100</span>
+            </div>
+          </div>
+
+          <!-- Eligibility Checklist -->
+          <div class="card-title mt-lg">Eligibility Check</div>
+          <ul class="check-list" id="eligibility-list">
+            <li>
+              <span class="check-icon pending" id="check-name-icon">⟳</span>
+              <span id="check-name-text">Cyberpunk naming scheme (💀...-Cyberpunk⚡️)</span>
+            </li>
+            <li>
+              <span class="check-icon pending" id="check-capacity-icon">⟳</span>
+              <span id="check-capacity-text">Minimum capacity (0.1 BTC = 10,000,000 sats)</span>
+            </li>
+            <li>
+              <span class="check-icon pending" id="check-zippo-icon">⟳</span>
+              <span id="check-zippo-text">Channel with 💀ZIPPO-Cyberpunk⚡️ (bypass)</span>
+            </li>
+            <li>
+              <span class="check-icon pending" id="check-online-icon">⟳</span>
+              <span id="check-online-text">Node reachable on the network</span>
+            </li>
+          </ul>
+
+          <div class="flex-between mt-xl">
+            <button class="cyber-btn cyber-btn-secondary" onclick="goToStep(1)">← Back</button>
+            <button class="cyber-btn cyber-btn-primary" id="btn-configure" onclick="goToStep(3)" disabled>
+              Configure →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== STEP 3: CONFIGURE ====== -->
+      <div class="step-panel" id="step-3">
+        <div class="cyber-card" style="max-width:800px;margin:0 auto;">
+          <div class="card-title">⚙️ Configure Your Deployment</div>
+          <p class="mb-lg" style="color:var(--text-secondary);">
+            Dial in your channel parameters. We'll batch everything into a single efficient transaction.
+          </p>
+
+          <!-- Channel Amount Slider -->
+          <div class="cyber-slider-group">
+            <div class="slider-header">
+              <span class="slider-label">Channel Amount (per channel)</span>
+              <span class="slider-value" id="amount-value">500,000 sats</span>
+            </div>
+            <input type="range" class="cyber-slider" id="slider-amount"
+              min="100000" max="5000000" step="50000" value="500000"
+              oninput="updateSlider('amount')">
+            <div class="slider-range">
+              <span>100k sats</span>
+              <span>5M sats</span>
+            </div>
+          </div>
+
+          <!-- Connections Slider -->
+          <div class="cyber-slider-group">
+            <div class="slider-header">
+              <span class="slider-label">Number of Connections</span>
+              <span class="slider-value" id="connections-value">3</span>
+            </div>
+            <input type="range" class="cyber-slider" id="slider-connections"
+              min="1" max="10" step="1" value="3"
+              oninput="updateSlider('connections')">
+            <div class="slider-range">
+              <span>1</span>
+              <span>10</span>
+            </div>
+          </div>
+
+          <!-- Magma Liquidity Slider -->
+          <div class="cyber-slider-group">
+            <div class="slider-header">
+              <span class="slider-label">Magma Liquidity Ads (optional inbound)</span>
+              <span class="slider-value" id="magma-value">0 sats</span>
+            </div>
+            <input type="range" class="cyber-slider" id="slider-magma"
+              min="0" max="10000000" step="500000" value="0"
+              oninput="updateSlider('magma')">
+            <div class="slider-range">
+              <span>None</span>
+              <span>10M sats</span>
+            </div>
+          </div>
+
+          <!-- Summary -->
+          <div class="cyber-card green mt-lg" style="padding:var(--space-lg);">
+            <div class="card-title green">Deployment Summary</div>
+            <div class="node-stats-grid" style="grid-template-columns:repeat(3,1fr);">
+              <div class="node-stat">
+                <div class="ns-val" id="summary-total">1,500,000</div>
+                <div class="ns-label">Total Sats Out</div>
+              </div>
+              <div class="node-stat">
+                <div class="ns-val" id="summary-channels">3</div>
+                <div class="ns-label">Channels</div>
+              </div>
+              <div class="node-stat">
+                <div class="ns-val" id="summary-magma">0</div>
+                <div class="ns-label">Magma Inbound</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Options -->
+          <div class="mt-lg">
+            <label class="flex gap-md" style="cursor:pointer;font-size:0.95rem;">
+              <input type="checkbox" id="opt-zerofee" checked style="accent-color:var(--neon-cyan);width:18px;height:18px;">
+              <span>Join the <strong class="text-cyan">Zero Base Fee Alliance</strong></span>
+            </label>
+            <label class="flex gap-md mt-md" style="cursor:pointer;font-size:0.95rem;">
+              <input type="checkbox" id="opt-flares" checked style="accent-color:var(--neon-magenta);width:18px;height:18px;">
+              <span>Enable <strong class="text-magenta">Flares</strong> — opt-in reciprocal channel discovery</span>
+            </label>
+            <label class="flex gap-md mt-md" style="cursor:pointer;font-size:0.95rem;">
+              <input type="checkbox" id="opt-firestars" checked style="accent-color:var(--neon-green);width:18px;height:18px;">
+              <span>Join <strong class="text-green">Fire Star</strong> rounds (5-node star topology)</span>
+            </label>
+          </div>
+
+          <div class="flex-between mt-xl">
+            <button class="cyber-btn cyber-btn-secondary" onclick="goToStep(2)">← Back</button>
+            <button class="cyber-btn cyber-btn-primary" onclick="generatePlan()">
+              Generate Plan →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== STEP 4: DEPLOY ====== -->
+      <div class="step-panel" id="step-4">
+        <div class="cyber-card" style="max-width:900px;margin:0 auto;">
+          <div class="card-title">🚀 Deployment Plan</div>
+          <p class="mb-lg" style="color:var(--text-secondary);">
+            Below is your batched channel open plan. Execute this transaction from your node to deploy all channels simultaneously.
+          </p>
+
+          <!-- Channel Plan Table -->
+          <div style="overflow-x:auto;">
+            <table class="channel-plan" id="channel-plan-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Target Node</th>
+                  <th>Type</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="channel-plan-body">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Transaction Command -->
+          <div class="cyber-card magenta mt-lg" style="padding:var(--space-lg);">
+            <div class="card-title magenta">Batch Open Command</div>
+            <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:var(--space-md);">
+              Copy this command to execute from your node CLI (lncli or lightning-cli):
+            </p>
+            <div class="share-box">
+              <code class="share-url" id="batch-command" style="font-size:0.75rem;">
+                lncli batchopenchannel --sat_per_vbyte=4 ...
+              </code>
+              <button class="cyber-btn cyber-btn-sm cyber-btn-secondary" onclick="copyCommand()">Copy</button>
+            </div>
+          </div>
+
+          <!-- LN+ Ring Info -->
+          <div class="cyber-card mt-lg" style="padding:var(--space-lg);">
+            <div class="card-title">🔗 LN+ Ring of Fire</div>
+            <p style="color:var(--text-secondary);font-size:0.9rem;" id="ring-info">
+              Searching for applicable rings on LN+...
+            </p>
+            <div id="ring-swaps" class="mt-md"></div>
+          </div>
+
+          <div class="flex-between mt-xl">
+            <button class="cyber-btn cyber-btn-secondary" onclick="goToStep(3)">← Reconfigure</button>
+            <button class="cyber-btn cyber-btn-green" onclick="confirmDeploy()">
+              ✓ I've Executed the Transaction
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== STEP 5: NEXUS (Waiting Room) ====== -->
+      <div class="step-panel" id="step-5">
+        <div style="max-width:900px;margin:0 auto;">
+          <div class="card-title text-center" style="font-size:1rem;">⏳ Nexus — Awaiting Confirmation</div>
+          <p class="text-center mb-lg" style="color:var(--text-secondary);">
+            Your channels are being confirmed on-chain. While you wait, grow your network!
+          </p>
+
+          <div class="two-col">
+            <!-- Crews -->
+            <div class="cyber-card">
+              <div class="card-title magenta">🏴 Join a Node Crew</div>
+              <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:var(--space-lg);">
+                Crews are communities of aligned node operators. Join one or more!
+              </p>
+              <div class="crew-grid" id="crew-grid">
+                <div class="crew-card" onclick="toggleCrew(this, 'plebnet')">
+                  <div class="crew-icon">🫡</div>
+                  <div class="crew-name">PlebNet</div>
+                  <div class="crew-desc">OG node runners</div>
+                </div>
+                <div class="crew-card" onclick="toggleCrew(this, 'zbf')">
+                  <div class="crew-icon">🎯</div>
+                  <div class="crew-name">Zero Base Fee</div>
+                  <div class="crew-desc">0 base fee mafia</div>
+                </div>
+                <div class="crew-card" onclick="toggleCrew(this, 'routing')">
+                  <div class="crew-icon">🛰️</div>
+                  <div class="crew-name">Routing Guild</div>
+                  <div class="crew-desc">Payment pathfinders</div>
+                </div>
+                <div class="crew-card" onclick="toggleCrew(this, 'cyberpunk')">
+                  <div class="crew-icon">💀</div>
+                  <div class="crew-name">Cyberpunk</div>
+                  <div class="crew-desc">The Network</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Share & Referral -->
+            <div class="cyber-card">
+              <div class="card-title">📡 Spread The Signal</div>
+              <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:var(--space-lg);">
+                Every new node strengthens the entire network. Share your referral link!
+              </p>
+
+              <div class="share-box" id="referral-box">
+                <span class="share-url" id="referral-url">https://cyberlsp.net/?ref=...</span>
+                <button class="cyber-btn cyber-btn-sm cyber-btn-secondary" onclick="copyReferral()">Copy</button>
+              </div>
+
+              <div class="share-buttons">
+                <button class="cyber-btn cyber-btn-sm cyber-btn-secondary" onclick="shareTwitter()">
+                  𝕏 Share
+                </button>
+                <button class="cyber-btn cyber-btn-sm cyber-btn-magenta" onclick="shareNostr()">
+                  ⚡ Zap / Nostr
+                </button>
+                <button class="cyber-btn cyber-btn-sm cyber-btn-secondary" onclick="copyReferral()">
+                  📋 Copy Link
+                </button>
+              </div>
+
+              <!-- Pending Channels -->
+              <div class="mt-xl">
+                <div class="card-title green">Channel Status</div>
+                <div id="pending-channels">
+                  <p class="text-muted">Monitoring on-chain confirmations...</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center mt-xl">
+            <button class="cyber-btn cyber-btn-primary" onclick="goToStep(6)">
+              View Grid Status →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== STEP 6: GRID ====== -->
+      <div class="step-panel" id="step-6">
+        <div style="max-width:1100px;margin:0 auto;">
+          <div class="card-title text-center" style="font-size:1rem;">🌐 The Grid — Network Status</div>
+          <p class="text-center mb-lg" style="color:var(--text-secondary);">
+            Your position in the Cyberpunk network. Reciprocal channels are being executed.
+          </p>
+
+          <div class="two-col">
+            <!-- Your Status -->
+            <div>
+              <div class="cyber-card">
+                <div class="card-title">Your Node</div>
+                <div class="node-info">
+                  <div class="node-avatar" style="width:48px;height:48px;font-size:1.4rem;">💀</div>
+                  <div class="node-details">
+                    <div class="node-alias" id="grid-alias" style="font-size:1rem;">—</div>
+                    <span class="status-badge online" id="grid-status">
+                      <span class="status-dot"></span> Connected
+                    </span>
+                  </div>
+                </div>
+                <div class="power-level mt-lg">
+                  <div class="power-bar-bg">
+                    <div class="power-bar-fill" id="grid-power-bar" style="width:0%"></div>
+                  </div>
+                  <div class="power-label">
+                    <span>Network Power</span>
+                    <span class="power-val" id="grid-power-val">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Queue Position -->
+              <div class="cyber-card mt-lg">
+                <div class="card-title green">📋 Queue Position</div>
+                <div class="flex-between">
+                  <span style="color:var(--text-secondary);">Next channel batch:</span>
+                  <span class="text-mono text-cyan" id="queue-position">#—</span>
+                </div>
+                <div class="flex-between mt-md">
+                  <span style="color:var(--text-secondary);">Estimated wait:</span>
+                  <span class="text-mono text-green" id="queue-wait">—</span>
+                </div>
+                <div class="flex-between mt-md">
+                  <span style="color:var(--text-secondary);">Reciprocal status:</span>
+                  <span class="status-badge pending" id="reciprocal-status">
+                    <span class="status-dot"></span> Pending
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fire Star -->
+            <div>
+              <div class="cyber-card">
+                <div class="card-title magenta">🔥 Your Fire Star</div>
+                <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:var(--space-md);">
+                  5-node star topology — maximum redundancy, every node connects to every other.
+                </p>
+                <div class="fire-star-canvas-wrap">
+                  <canvas id="firestar-canvas" width="300" height="300"></canvas>
+                </div>
+                <div id="firestar-nodes" class="mt-md" style="font-size:0.8rem;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================================
+         NETWORK VISUALIZATION
+         ============================================================ -->
+    <section id="network-section" class="mt-xl">
+      <div class="card-title text-center" style="font-size:1rem;">🌐 Cyberpunk Network Map</div>
+      <p class="text-center mb-lg" style="color:var(--text-secondary);">
+        Live topology of connected Cyberpunk nodes. Brighter = more capacity. Lines = channels.
+      </p>
+      <div class="network-canvas-wrap">
+        <canvas id="network-canvas"></canvas>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         LEADERBOARD
+         ============================================================ -->
+    <section id="leaderboard-section" class="mt-xl">
+      <div class="two-col">
+        <div class="cyber-card">
+          <div class="card-title">🏆 Top Cyberpunk Nodes</div>
+          <ol class="leaderboard" id="leaderboard">
+            <li class="leaderboard-item">
+              <span class="lb-rank gold">1</span>
+              <span class="lb-name">💀ZIPPO-Cyberpunk⚡️</span>
+              <span class="lb-score">∞</span>
+            </li>
+            <li class="leaderboard-item">
+              <span class="lb-rank silver">2</span>
+              <span class="lb-name">💀NEON-Cyberpunk⚡️</span>
+              <span class="lb-score">87</span>
+            </li>
+            <li class="leaderboard-item">
+              <span class="lb-rank bronze">3</span>
+              <span class="lb-name">💀GHOST-Cyberpunk⚡️</span>
+              <span class="lb-score">72</span>
+            </li>
+            <li class="leaderboard-item">
+              <span class="lb-rank">4</span>
+              <span class="lb-name">💀AXIOM-Cyberpunk⚡️</span>
+              <span class="lb-score">68</span>
+            </li>
+            <li class="leaderboard-item">
+              <span class="lb-rank">5</span>
+              <span class="lb-name">💀ROGUE-Cyberpunk⚡️</span>
+              <span class="lb-score">55</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="cyber-card magenta">
+          <div class="card-title magenta">🔥 Active Fire Stars</div>
+          <div id="active-firestars">
+            <div class="flex-between mb-md" style="padding:var(--space-sm) 0;border-bottom:1px solid var(--border-dim);">
+              <span class="text-mono" style="font-size:0.85rem;">⭐ Star Alpha</span>
+              <span class="status-badge online"><span class="status-dot"></span> Complete</span>
+            </div>
+            <div class="flex-between mb-md" style="padding:var(--space-sm) 0;border-bottom:1px solid var(--border-dim);">
+              <span class="text-mono" style="font-size:0.85rem;">⭐ Star Bravo</span>
+              <span class="status-badge pending"><span class="status-dot"></span> 3/5 Nodes</span>
+            </div>
+            <div class="flex-between mb-md" style="padding:var(--space-sm) 0;border-bottom:1px solid var(--border-dim);">
+              <span class="text-mono" style="font-size:0.85rem;">⭐ Star Charlie</span>
+              <span class="status-badge queued"><span class="status-dot"></span> Forming</span>
+            </div>
+          </div>
+          <div class="mt-lg text-center">
+            <p class="text-muted" style="font-size:0.85rem;">New Fire Stars form every <strong class="text-magenta">5 nodes</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FOOTER
+         ============================================================ -->
+    <footer class="site-footer">
+      <div class="footer-brand">
+        💀 Cyber LSP ⚡ — Lightning Network Growth Engine
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://lightningnetwork.plus" target="_blank">LN+</a></li>
+        <li><a href="https://amboss.space" target="_blank">Amboss</a></li>
+        <li><a href="https://github.com/lightning/blips" target="_blank">bLIPs</a></li>
+        <li><a href="https://breez.technology/lsp/" target="_blank">Breez LSP</a></li>
+      </ul>
+      <p class="footer-copy">
+        Self-custody. Zero trust. Maximum connectivity. Built on Bitcoin.
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="api.js"></script>
+  <script src="network.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

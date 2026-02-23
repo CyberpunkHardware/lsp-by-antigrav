@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="100%" stop-color="#ff00a0"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="#0a0a12"/>
+  <g filter="url(#glow)">
+    <!-- Skull -->
+    <ellipse cx="32" cy="26" rx="14" ry="16" fill="none" stroke="url(#g)" stroke-width="2.5"/>
+    <circle cx="26" cy="24" r="3.5" fill="#00f0ff"/>
+    <circle cx="38" cy="24" r="3.5" fill="#ff00a0"/>
+    <path d="M29 33 L32 37 L35 33" fill="none" stroke="url(#g)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M25 38 Q32 44 39 38" fill="none" stroke="url(#g)" stroke-width="2"/>
+    <!-- Lightning bolt -->
+    <path d="M30 44 L34 44 L32 50 L38 50 L28 62 L31 54 L26 54 Z" fill="url(#g)" opacity="0.9"/>
+  </g>
+</svg>
